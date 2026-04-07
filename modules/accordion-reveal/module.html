@@ -1,0 +1,69 @@
+<style>
+.ar-section { padding: 120px 48px; background: var(--bg); }
+.ar-inner { max-width: 900px; margin: 0 auto; }
+.ar-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: {{PRIMARY}}; margin-bottom: 16px; }
+.ar-title { font-family: var(--font-heading); font-size: clamp(32px, 4vw, 56px); font-weight: 700; color: var(--text); letter-spacing: -2px; margin-bottom: 64px; }
+.ar-item { border-top: 1px solid #1a1a1a; }
+.ar-item:last-child { border-bottom: 1px solid #1a1a1a; }
+.ar-trigger {
+  width: 100%; background: none; border: none; padding: 32px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; text-align: left; gap: 24px;
+}
+.ar-trigger-text { font-family: var(--font-heading); font-size: clamp(18px, 2.5vw, 26px); font-weight: 600; color: var(--text); transition: color 0.2s; }
+.ar-item.open .ar-trigger-text { color: {{PRIMARY}}; }
+.ar-trigger-icon { width: 40px; height: 40px; border: 1px solid #2a2a2a; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #555; font-size: 20px; flex-shrink: 0; transition: all 0.3s; line-height: 1; }
+.ar-item.open .ar-trigger-icon { border-color: {{PRIMARY}}; color: {{PRIMARY}}; transform: rotate(45deg); }
+.ar-body { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1); }
+.ar-body-inner { padding: 0 0 32px; font-size: 16px; color: #666; line-height: 1.8; max-width: 680px; }
+.ar-body-inner strong { color: var(--text); }
+</style>
+
+<section class="ar-section" id="faq">
+  <div class="ar-inner">
+    <div class="ar-label">FAQ</div>
+    <h2 class="ar-title">Questions,<br>Answered Honestly</h2>
+    <div class="ar-list">
+      <div class="ar-item">
+        <button class="ar-trigger"><span class="ar-trigger-text">How long does a typical project take?</span><span class="ar-trigger-icon">+</span></button>
+        <div class="ar-body"><div class="ar-body-inner">It depends on scope. A <strong>Brand Sprint</strong> takes 5 days. A full <strong>Cinematic Website</strong> is 2–3 weeks. Larger brand systems or campaigns are scoped individually — usually 4–8 weeks from kickoff to launch.</div></div>
+      </div>
+      <div class="ar-item">
+        <button class="ar-trigger"><span class="ar-trigger-text">What does a cinematic website actually cost?</span><span class="ar-trigger-icon">+</span></button>
+        <div class="ar-body"><div class="ar-body-inner">Our cinematic web packages start at <strong>$8,000</strong> and scale based on complexity, number of pages, and custom integrations. We also offer retainer options for ongoing creative support. Every quote is custom — reach out and we'll scope it together.</div></div>
+      </div>
+      <div class="ar-item">
+        <button class="ar-trigger"><span class="ar-trigger-text">Do you work with startups or only established brands?</span><span class="ar-trigger-icon">+</span></button>
+        <div class="ar-body"><div class="ar-body-inner">Both. We love working with <strong>ambitious startups</strong> who want to look like a category leader from day one, and with <strong>established brands</strong> who need a refresh to match their current ambitions. What matters is that you're serious about quality.</div></div>
+      </div>
+      <div class="ar-item">
+        <button class="ar-trigger"><span class="ar-trigger-text">What do you need from us to get started?</span><span class="ar-trigger-icon">+</span></button>
+        <div class="ar-body"><div class="ar-body-inner">Just a conversation. We start with a <strong>discovery call</strong> to understand your goals, timeline, and budget. From there we'll send a proposal within 48 hours. No lengthy briefs required upfront — we know how to ask the right questions.</div></div>
+      </div>
+      <div class="ar-item">
+        <button class="ar-trigger"><span class="ar-trigger-text">Will we own everything you create?</span><span class="ar-trigger-icon">+</span></button>
+        <div class="ar-body"><div class="ar-body-inner"><strong>Yes, completely.</strong> Full IP transfer on all deliverables is standard in our contracts. Your brand assets, website code, video content — all of it is 100% yours the moment final payment clears.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  document.querySelectorAll('.ar-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.ar-item');
+      const body = item.querySelector('.ar-body');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.ar-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.ar-body').style.maxHeight = '0';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+})();
+</script>

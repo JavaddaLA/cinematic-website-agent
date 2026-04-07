@@ -1,0 +1,49 @@
+<style>
+.tc-section { padding: 120px 48px; background: #070707; }
+.tc-inner { max-width: 1200px; margin: 0 auto; }
+.tc-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: {{PRIMARY}}; margin-bottom: 16px; }
+.tc-title { font-family: var(--font-heading); font-size: clamp(32px, 4vw, 56px); font-weight: 700; color: #fff; letter-spacing: -2px; margin-bottom: 64px; }
+.tc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.tc-card {
+  background: #0d0d0d; border: 1px solid #1a1a1a;
+  padding: 48px 40px; border-radius: 4px;
+  transform-style: preserve-3d; transform: perspective(1000px);
+  transition: box-shadow 0.3s; cursor: default;
+}
+.tc-card:hover { box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px {{PRIMARY}}22; }
+.tc-card-inner { transform: translateZ(20px); }
+.tc-icon { font-size: 36px; margin-bottom: 28px; display: block; }
+.tc-name { font-family: var(--font-heading); font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+.tc-text { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 28px; }
+.tc-tag { display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: {{PRIMARY}}; border: 1px solid {{PRIMARY}}33; padding: 6px 16px; }
+</style>
+
+<section class="tc-section">
+  <div class="tc-inner">
+    <div class="tc-label">Featured Offerings</div>
+    <h2 class="tc-title">Everything Your Brand Needs</h2>
+    <div class="tc-grid">
+      <div class="tc-card" data-tilt><div class="tc-card-inner"><span class="tc-icon">◈</span><div class="tc-name">Brand Sprint</div><p class="tc-text">Full brand identity delivered in 5 days. Logo, colors, typography, and guidelines — done.</p><span class="tc-tag">Fast Track</span></div></div>
+      <div class="tc-card" data-tilt><div class="tc-card-inner"><span class="tc-icon">◉</span><div class="tc-name">Cinematic Web</div><p class="tc-text">A scroll-stopping website with AI-generated hero video, built and deployed in under 2 weeks.</p><span class="tc-tag">Most Popular</span></div></div>
+      <div class="tc-card" data-tilt><div class="tc-card-inner"><span class="tc-icon">◇</span><div class="tc-name">Growth Retainer</div><p class="tc-text">Monthly creative and strategy support that keeps your brand sharp and your growth compounding.</p><span class="tc-tag">Ongoing</span></div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  document.querySelectorAll('[data-tilt]').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(1000px) rotateY(${x*16}deg) rotateX(${-y*16}deg) scale(1.02)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateY(0) rotateX(0) scale(1)';
+      card.style.transition = 'transform 0.5s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s';
+    });
+    card.addEventListener('mouseenter', () => { card.style.transition = 'box-shadow 0.3s'; });
+  });
+})();
+</script>

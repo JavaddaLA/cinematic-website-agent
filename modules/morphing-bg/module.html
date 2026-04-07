@@ -1,0 +1,32 @@
+<style>
+.mb-section { position: relative; padding: 160px 48px; overflow: hidden; background: #000; text-align: center; }
+.mb-blob {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.25; pointer-events: none;
+  animation: mb-float 12s ease-in-out infinite;
+}
+.mb-blob-1 { width: 600px; height: 600px; background: {{PRIMARY}}; top: -200px; left: -100px; animation-delay: 0s; }
+.mb-blob-2 { width: 500px; height: 500px; background: {{ACCENT}}; bottom: -150px; right: -100px; animation-delay: -4s; }
+.mb-blob-3 { width: 400px; height: 400px; background: {{SECONDARY}}; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: -8s; }
+@keyframes mb-float {
+  0%,100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: scale(1) translate(0,0); }
+  33% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: scale(1.05) translate(20px,-20px); }
+  66% { border-radius: 40% 60% 30% 70% / 40% 40% 60% 50%; transform: scale(0.95) translate(-10px,15px); }
+}
+.mb-inner { position: relative; z-index: 1; }
+.mb-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 24px; }
+.mb-title { font-family: var(--font-heading); font-size: clamp(40px, 6vw, 80px); font-weight: 700; color: #fff; letter-spacing: -2px; line-height: 1.05; margin-bottom: 32px; }
+.mb-sub { font-size: 18px; color: rgba(255,255,255,0.5); max-width: 500px; margin: 0 auto 48px; line-height: 1.7; }
+.mb-btn { background: #fff; color: #000; border: none; padding: 18px 48px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; font-family: var(--font-body); font-weight: 600; }
+</style>
+
+<section class="mb-section">
+  <div class="mb-blob mb-blob-1"></div>
+  <div class="mb-blob mb-blob-2"></div>
+  <div class="mb-blob mb-blob-3"></div>
+  <div class="mb-inner">
+    <div class="mb-label">Our Mission</div>
+    <h2 class="mb-title">Beauty With<br>Real Purpose</h2>
+    <p class="mb-sub">We believe the best-looking brands are also the most effective ones. Form and function aren't opposites — they're partners.</p>
+    <button class="mb-btn">Discover Our Approach</button>
+  </div>
+</section>

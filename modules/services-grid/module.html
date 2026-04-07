@@ -1,0 +1,78 @@
+<style>
+.sg-section { padding: 120px 48px; background: var(--bg); }
+.sg-inner { max-width: 1200px; margin: 0 auto; }
+.sg-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; flex-wrap: wrap; gap: 32px; }
+.sg-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: {{PRIMARY}}; margin-bottom: 16px; }
+.sg-title { font-family: var(--font-heading); font-size: clamp(32px, 4vw, 56px); font-weight: 700; color: var(--text); letter-spacing: -2px; }
+.sg-desc { max-width: 360px; font-size: 15px; color: #555; line-height: 1.8; }
+.sg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #111; border: 1px solid #111; }
+.sg-item { background: var(--bg); padding: 48px 40px; position: relative; overflow: hidden; transition: background 0.3s; cursor: default; }
+.sg-item::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: {{PRIMARY}}; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); }
+.sg-item:hover::after { width: 100%; }
+.sg-item:hover { background: #080808; }
+.sg-num { font-family: var(--font-heading); font-size: 13px; letter-spacing: 3px; color: {{PRIMARY}}; margin-bottom: 32px; opacity: 0.6; }
+.sg-icon { font-size: 32px; margin-bottom: 24px; color: #333; transition: color 0.3s; }
+.sg-item:hover .sg-icon { color: {{PRIMARY}}; }
+.sg-name { font-family: var(--font-heading); font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 16px; }
+.sg-text { font-size: 14px; color: #555; line-height: 1.7; }
+.sg-arrow { position: absolute; top: 40px; right: 40px; font-size: 20px; color: #222; transition: all 0.3s; }
+.sg-item:hover .sg-arrow { color: {{PRIMARY}}; transform: translate(4px, -4px); }
+@media (max-width: 900px) { .sg-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .sg-grid { grid-template-columns: 1fr; } }
+</style>
+
+<section class="sg-section" id="services">
+  <div class="sg-inner">
+    <div class="sg-header">
+      <div>
+        <div class="sg-label">Capabilities</div>
+        <h2 class="sg-title">What We<br>Do Best</h2>
+      </div>
+      <p class="sg-desc">A full-stack creative and strategic partner — from first idea to final pixel, we handle every dimension of your brand.</p>
+    </div>
+    <div class="sg-grid">
+      <div class="sg-item">
+        <div class="sg-num">01</div>
+        <div class="sg-icon">◈</div>
+        <div class="sg-name">Brand Identity</div>
+        <p class="sg-text">Logo systems, visual language, brand guidelines, and everything that makes you instantly recognizable.</p>
+        <div class="sg-arrow">↗</div>
+      </div>
+      <div class="sg-item">
+        <div class="sg-num">02</div>
+        <div class="sg-icon">◉</div>
+        <div class="sg-name">Web Design & Dev</div>
+        <p class="sg-text">Cinematic websites that load fast, convert hard, and leave visitors speechless the moment they land.</p>
+        <div class="sg-arrow">↗</div>
+      </div>
+      <div class="sg-item">
+        <div class="sg-num">03</div>
+        <div class="sg-icon">◇</div>
+        <div class="sg-name">Video & Motion</div>
+        <p class="sg-text">Brand films, product videos, reels, and motion graphics that make your audience stop scrolling.</p>
+        <div class="sg-arrow">↗</div>
+      </div>
+      <div class="sg-item">
+        <div class="sg-num">04</div>
+        <div class="sg-icon">△</div>
+        <div class="sg-name">Growth Strategy</div>
+        <p class="sg-text">Paid media, SEO, and conversion optimization that compound over time and drive real revenue.</p>
+        <div class="sg-arrow">↗</div>
+      </div>
+      <div class="sg-item">
+        <div class="sg-num">05</div>
+        <div class="sg-icon">○</div>
+        <div class="sg-name">Content Creation</div>
+        <p class="sg-text">Photography, copywriting, and social content that keeps your audience engaged and growing.</p>
+        <div class="sg-arrow">↗</div>
+      </div>
+      <div class="sg-item">
+        <div class="sg-num">06</div>
+        <div class="sg-icon">□</div>
+        <div class="sg-name">Creative Direction</div>
+        <p class="sg-text">Ongoing creative leadership that keeps every touchpoint aligned, elevated, and unmistakably yours.</p>
+        <div class="sg-arrow">↗</div>
+      </div>
+    </div>
+  </div>
+</section>

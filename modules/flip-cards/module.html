@@ -1,0 +1,100 @@
+<style>
+.fc-section { padding: 120px 48px; background: var(--bg); }
+.fc-inner { max-width: 1200px; margin: 0 auto; }
+.fc-header { margin-bottom: 80px; }
+.fc-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: {{PRIMARY}}; margin-bottom: 16px; }
+.fc-title { font-family: var(--font-heading); font-size: clamp(36px, 5vw, 64px); font-weight: 700; color: var(--text); letter-spacing: -2px; }
+.fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.fc-card { height: 360px; perspective: 1200px; cursor: pointer; }
+.fc-card-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fc-card:hover .fc-card-inner { transform: rotateY(180deg); }
+.fc-front, .fc-back {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px;
+  padding: 40px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.fc-front {
+  background: #111;
+  border: 1px solid #1e1e1e;
+}
+.fc-front-icon { font-size: 40px; margin-bottom: auto; }
+.fc-front-title { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+.fc-front-sub { font-size: 13px; color: #555; }
+.fc-back {
+  background: {{PRIMARY}};
+  transform: rotateY(180deg);
+  justify-content: center;
+}
+.fc-back-text { font-size: 16px; color: #fff; line-height: 1.7; margin-bottom: 24px; }
+.fc-back-link { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.7); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 4px; }
+</style>
+
+<section class="fc-section" id="services">
+  <div class="fc-inner">
+    <div class="fc-header">
+      <div class="fc-label">What We Do</div>
+      <h2 class="fc-title">Services Built<br>for Impact</h2>
+    </div>
+    <div class="fc-grid">
+      <div class="fc-card">
+        <div class="fc-card-inner">
+          <div class="fc-front">
+            <div class="fc-front-icon">◈</div>
+            <div class="fc-front-title">Brand Strategy</div>
+            <div class="fc-front-sub">Hover to learn more</div>
+          </div>
+          <div class="fc-back">
+            <p class="fc-back-text">We craft brand identities that resonate deeply with your audience and stand the test of time.</p>
+            <a class="fc-back-link" href="#">Explore →</a>
+          </div>
+        </div>
+      </div>
+      <div class="fc-card">
+        <div class="fc-card-inner">
+          <div class="fc-front">
+            <div class="fc-front-icon">◉</div>
+            <div class="fc-front-title">Digital Design</div>
+            <div class="fc-front-sub">Hover to learn more</div>
+          </div>
+          <div class="fc-back">
+            <p class="fc-back-text">Cinematic websites and digital experiences that convert visitors into loyal customers.</p>
+            <a class="fc-back-link" href="#">Explore →</a>
+          </div>
+        </div>
+      </div>
+      <div class="fc-card">
+        <div class="fc-card-inner">
+          <div class="fc-front">
+            <div class="fc-front-icon">◇</div>
+            <div class="fc-front-title">Growth Marketing</div>
+            <div class="fc-front-sub">Hover to learn more</div>
+          </div>
+          <div class="fc-back">
+            <p class="fc-back-text">Data-driven campaigns that amplify your reach and drive measurable, lasting growth.</p>
+            <a class="fc-back-link" href="#">Explore →</a>
+          </div>
+        </div>
+      </div>
+      <div class="fc-card">
+        <div class="fc-card-inner">
+          <div class="fc-front">
+            <div class="fc-front-icon">△</div>
+            <div class="fc-front-title">Content Creation</div>
+            <div class="fc-front-sub">Hover to learn more</div>
+          </div>
+          <div class="fc-back">
+            <p class="fc-back-text">Compelling stories told through film, photography, and written word that move people to act.</p>
+            <a class="fc-back-link" href="#">Explore →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

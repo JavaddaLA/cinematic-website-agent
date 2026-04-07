@@ -1,0 +1,87 @@
+<style>
+.snav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 24px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+}
+.snav.scrolled {
+  padding: 16px 48px;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.snav-logo {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+.snav-logo span { color: {{PRIMARY}}; }
+.snav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+.snav-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.snav-links a:hover { color: #fff; }
+.snav-cta {
+  background: {{PRIMARY}};
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  transition: opacity 0.2s;
+}
+.snav-cta:hover { opacity: 0.85; }
+.snav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.snav-hamburger span { width: 24px; height: 1px; background: #fff; display: block; transition: all 0.3s; }
+@media (max-width: 768px) {
+  .snav-links, .snav-cta { display: none; }
+  .snav-hamburger { display: flex; }
+}
+</style>
+
+<nav class="snav" id="snav">
+  <a class="snav-logo" href="#">{{COMPANY}}<span>.</span></a>
+  <ul class="snav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="snav-cta">Get Started</button>
+  <div class="snav-hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<script>
+(function() {
+  const nav = document.getElementById('snav');
+  let lastY = 0;
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+    lastY = window.scrollY;
+  }, { passive: true });
+})();
+</script>

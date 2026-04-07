@@ -1,0 +1,37 @@
+<style>
+.ls-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #000; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.ls-overlay.ls-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.ls-logo { font-family: var(--font-heading); font-size: 28px; font-weight: 700; color: #fff; letter-spacing: -1px; margin-bottom: 48px; opacity: 0; transform: translateY(10px); transition: all 0.6s ease 0.2s; }
+.ls-overlay:not(.ls-done) .ls-logo { opacity: 1; transform: translateY(0); }
+.ls-logo span { color: {{PRIMARY}}; }
+.ls-bar-wrap { width: 200px; height: 1px; background: #1a1a1a; position: relative; overflow: hidden; }
+.ls-bar { height: 100%; background: {{PRIMARY}}; width: 0%; transition: width 0.05s linear; }
+.ls-num { margin-top: 20px; font-size: 12px; letter-spacing: 4px; color: #333; font-family: monospace; }
+</style>
+
+<div class="ls-overlay" id="ls-overlay">
+  <div class="ls-logo">{{COMPANY}}<span>.</span></div>
+  <div class="ls-bar-wrap"><div class="ls-bar" id="ls-bar"></div></div>
+  <div class="ls-num" id="ls-num">0%</div>
+</div>
+
+<script>
+(function() {
+  const overlay = document.getElementById('ls-overlay');
+  const bar = document.getElementById('ls-bar');
+  const num = document.getElementById('ls-num');
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress += Math.random() * 18;
+    if (progress >= 100) { progress = 100; clearInterval(interval); setTimeout(() => overlay.classList.add('ls-done'), 300); }
+    bar.style.width = progress + '%';
+    num.textContent = Math.floor(progress) + '%';
+  }, 80);
+  window.addEventListener('load', () => { progress = 100; bar.style.width = '100%'; num.textContent = '100%'; clearInterval(interval); setTimeout(() => overlay.classList.add('ls-done'), 400); });
+})();
+</script>

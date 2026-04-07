@@ -1,0 +1,47 @@
+<style>
+.mag-section { padding: 120px 48px; background: #050505; text-align: center; }
+.mag-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: #444; margin-bottom: 24px; }
+.mag-title { font-family: var(--font-heading); font-size: clamp(32px, 4vw, 56px); font-weight: 700; color: #fff; letter-spacing: -2px; margin-bottom: 64px; }
+.mag-wrap { display: inline-flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.mag-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  padding: 20px 56px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+  font-family: var(--font-body); font-weight: 600; cursor: pointer; border: none;
+  transition: box-shadow 0.3s;
+  overflow: hidden;
+}
+.mag-btn-primary { background: {{PRIMARY}}; color: #fff; }
+.mag-btn-outline { background: transparent; color: #fff; border: 1px solid #2a2a2a; }
+.mag-btn-outline:hover { border-color: {{PRIMARY}}; }
+.mag-btn span { position: relative; z-index: 1; pointer-events: none; }
+.mag-btn-primary:hover { box-shadow: 0 0 40px {{PRIMARY}}66; }
+</style>
+
+<section class="mag-section" id="connect">
+  <div class="mag-label">Take the Next Step</div>
+  <h2 class="mag-title">Ready to Begin?</h2>
+  <div class="mag-wrap">
+    <button class="mag-btn mag-btn-primary" data-mag><span>Start a Project</span></button>
+    <button class="mag-btn mag-btn-outline" data-mag><span>View Our Work</span></button>
+  </div>
+</section>
+
+<script>
+(function() {
+  document.querySelectorAll('[data-mag]').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+      btn.querySelector('span').style.transform = `translate(${x * 0.12}px, ${y * 0.12}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+      btn.querySelector('span').style.transform = '';
+      btn.style.transition = 'transform 0.5s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s';
+      setTimeout(() => { btn.style.transition = ''; }, 500);
+    });
+  });
+})();
+</script>

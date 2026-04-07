@@ -1,0 +1,50 @@
+<style>
+.hs-section { position: relative; height: 400vh; background: #000; }
+.hs-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; }
+.hs-header { position: absolute; top: 60px; left: 48px; z-index: 2; }
+.hs-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: {{PRIMARY}}; margin-bottom: 8px; }
+.hs-title { font-family: var(--font-heading); font-size: clamp(20px, 2.5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -1px; }
+.hs-progress-bar { position: absolute; bottom: 0; left: 0; height: 2px; background: {{PRIMARY}}; width: 0%; transition: width 0.1s linear; z-index: 2; }
+.hs-track { display: flex; gap: 24px; padding: 0 48px; will-change: transform; }
+.hs-card { flex-shrink: 0; width: 420px; height: 560px; background: #0d0d0d; border: 1px solid #1a1a1a; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px; }
+.hs-card-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 120px; color: #111; }
+.hs-card-num { font-family: var(--font-heading); font-size: 13px; letter-spacing: 3px; color: {{PRIMARY}}; margin-bottom: 16px; position: relative; }
+.hs-card-title { font-family: var(--font-heading); font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 12px; position: relative; line-height: 1.1; }
+.hs-card-text { font-size: 14px; color: #555; line-height: 1.6; position: relative; }
+.hs-card-tag { position: absolute; top: 32px; right: 32px; background: {{PRIMARY}}22; border: 1px solid {{PRIMARY}}33; padding: 6px 14px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: {{PRIMARY}}; }
+</style>
+
+<section class="hs-section" id="process">
+  <div class="hs-sticky">
+    <div class="hs-header">
+      <div class="hs-label">How It Works</div>
+      <div class="hs-title">Our 4-Step Process →</div>
+    </div>
+    <div class="hs-track" id="hs-track">
+      <div class="hs-card"><div class="hs-card-bg">◈</div><div class="hs-card-tag">Step 01</div><div class="hs-card-num">Discovery</div><h3 class="hs-card-title">We Learn<br>Your World</h3><p class="hs-card-text">Deep research into your brand, audience, competitors, and goals. No assumptions — just insight.</p></div>
+      <div class="hs-card"><div class="hs-card-bg">◉</div><div class="hs-card-tag">Step 02</div><div class="hs-card-num">Strategy</div><h3 class="hs-card-title">We Map<br>The Path</h3><p class="hs-card-text">A clear creative and business strategy that every decision flows from. Built to win, not just look good.</p></div>
+      <div class="hs-card"><div class="hs-card-bg">◇</div><div class="hs-card-tag">Step 03</div><div class="hs-card-num">Creation</div><h3 class="hs-card-title">We Build<br>The Vision</h3><p class="hs-card-text">Design, copy, video, and code crafted to the highest possible standard. Every detail deliberate.</p></div>
+      <div class="hs-card"><div class="hs-card-bg">△</div><div class="hs-card-tag">Step 04</div><div class="hs-card-num">Launch</div><h3 class="hs-card-title">We Go<br>Live Together</h3><p class="hs-card-text">Full deployment, performance monitoring, and ongoing support to ensure your results keep compounding.</p></div>
+      <div class="hs-card"><div class="hs-card-bg">○</div><div class="hs-card-tag">Always</div><div class="hs-card-num">Partnership</div><h3 class="hs-card-title">We Stay<br>In Your Corner</h3><p class="hs-card-text">We don't disappear after launch. We're long-term partners in your growth — whenever you need us.</p></div>
+    </div>
+    <div class="hs-progress-bar" id="hs-progress"></div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const section = document.getElementById('process');
+  const track = document.getElementById('hs-track');
+  const progress = document.getElementById('hs-progress');
+  function update() {
+    const rect = section.getBoundingClientRect();
+    const scrollable = section.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, Math.min(-rect.top, scrollable));
+    const p = scrolled / scrollable;
+    const maxShift = track.scrollWidth - window.innerWidth;
+    track.style.transform = `translateX(-${p * maxShift}px)`;
+    progress.style.width = (p * 100) + '%';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+})();
+</script>

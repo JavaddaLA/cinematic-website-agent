@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "modules": [
+    { "id": "scroll-video-hero",  "description": "Full-screen hero with video frames mapped to scroll position. Always use first.", "tags": ["hero", "video", "required"] },
+    { "id": "sticky-nav",         "description": "Fixed navigation bar that becomes opaque on scroll with blur backdrop.", "tags": ["nav", "required"] },
+    { "id": "loading-screen",     "description": "Cinematic progress bar loading screen that fades out on page load.", "tags": ["intro", "luxury"] },
+    { "id": "grain-overlay",      "description": "Subtle film grain texture overlay for cinematic feel. Global, fixed position.", "tags": ["texture", "global"] },
+    { "id": "scroll-progress",    "description": "Thin gradient progress bar at top of viewport tracking scroll depth.", "tags": ["ui", "global"] },
+    { "id": "cursor-follower",    "description": "Custom animated cursor with dot and trailing ring. Hides default cursor.", "tags": ["ui", "global", "desktop-only"] },
+    { "id": "kinetic-text",       "description": "Large typographic reveal section with staggered line animations on scroll.", "tags": ["text", "editorial"] },
+    { "id": "glitch-effect",      "description": "RGB glitch distortion on large company name text. Great for tech/creative brands.", "tags": ["text", "effect", "tech"] },
+    { "id": "split-text-reveal",  "description": "Character-by-character text reveal with staggered entrance animation.", "tags": ["text", "hero", "editorial"] },
+    { "id": "typewriter",         "description": "Cycling typewriter effect with brand-relevant rotating words.", "tags": ["text", "dynamic"] },
+    { "id": "marquee-ticker",     "description": "Infinite horizontal scrolling ticker with brand keywords on accent background.", "tags": ["ticker", "accent"] },
+    { "id": "services-grid",      "description": "6-item grid of services with number, icon, title, description and hover line animation.", "tags": ["services", "grid"] },
+    { "id": "flip-cards",         "description": "4-card 3D flip grid — front shows service name, back reveals detail on hover.", "tags": ["services", "interactive"] },
+    { "id": "reveal-on-scroll",   "description": "Alternating image/text rows that slide in from opposite sides on scroll.", "tags": ["about", "process"] },
+    { "id": "horizontal-scroll",  "description": "Scroll-driven horizontal card track for showcasing process steps.", "tags": ["process", "scroll"] },
+    { "id": "stats-counter",      "description": "4-column animated number counters that trigger when scrolled into view.", "tags": ["stats", "social-proof"] },
+    { "id": "portfolio-grid",     "description": "Masonry-style portfolio grid with filterable categories and hover overlay.", "tags": ["portfolio", "work"] },
+    { "id": "tilt-card",          "description": "3D perspective tilt cards for featured offerings with mouse tracking.", "tags": ["cards", "interactive", "pricing"] },
+    { "id": "testimonials",       "description": "Sliding testimonial carousel with prev/next controls and star ratings.", "tags": ["social-proof", "trust"] },
+    { "id": "timeline",           "description": "Vertical timeline for brand story / company history with staggered reveal.", "tags": ["about", "story"] },
+    { "id": "split-screen",       "description": "Two-panel full-height split layout for contrasting brand propositions.", "tags": ["layout", "comparison"] },
+    { "id": "particle-field",     "description": "Canvas particle network animation as a section background.", "tags": ["visual", "tech", "creative"] },
+    { "id": "morphing-bg",        "description": "Animated blob gradient background with blurred color orbs.", "tags": ["visual", "background"] },
+    { "id": "floating-elements",  "description": "Large background text and vertical lines that drift slowly for depth.", "tags": ["visual", "ambient"] },
+    { "id": "video-modal",        "description": "Showreel / video lightbox triggered by a play button thumbnail.", "tags": ["video", "media"] },
+    { "id": "accordion-reveal",   "description": "FAQ accordion with smooth height animation and rotating plus icon.", "tags": ["faq", "content"] },
+    { "id": "magnetic-button",    "description": "Magnetic attraction buttons that follow cursor movement on hover.", "tags": ["cta", "interactive"] },
+    { "id": "cta-section",        "description": "Full-width CTA section on brand primary color with large background text.", "tags": ["cta", "conversion"] }
+  ]
+}

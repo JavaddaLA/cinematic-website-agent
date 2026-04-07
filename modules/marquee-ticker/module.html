@@ -1,0 +1,30 @@
+<style>
+.mq-section { padding: 0; background: {{PRIMARY}}; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); }
+.mq-track { display: flex; width: max-content; animation: mq-scroll 28s linear infinite; }
+.mq-track:hover { animation-play-state: paused; }
+.mq-item { display: flex; align-items: center; gap: 32px; padding: 20px 48px; white-space: nowrap; font-family: var(--font-heading); font-size: 15px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.9); }
+.mq-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); flex-shrink: 0; }
+@keyframes mq-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>
+
+<section class="mq-section">
+  <div class="mq-track" id="mq-track">
+    <div class="mq-item">Brand Strategy <span class="mq-dot"></span></div>
+    <div class="mq-item">Cinematic Design <span class="mq-dot"></span></div>
+    <div class="mq-item">Digital Experience <span class="mq-dot"></span></div>
+    <div class="mq-item">Growth Marketing <span class="mq-dot"></span></div>
+    <div class="mq-item">Video Production <span class="mq-dot"></span></div>
+    <div class="mq-item">Web Development <span class="mq-dot"></span></div>
+    <div class="mq-item">Brand Identity <span class="mq-dot"></span></div>
+    <div class="mq-item">Content Creation <span class="mq-dot"></span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="mq-item">Brand Strategy <span class="mq-dot"></span></div>
+    <div class="mq-item">Cinematic Design <span class="mq-dot"></span></div>
+    <div class="mq-item">Digital Experience <span class="mq-dot"></span></div>
+    <div class="mq-item">Growth Marketing <span class="mq-dot"></span></div>
+    <div class="mq-item">Video Production <span class="mq-dot"></span></div>
+    <div class="mq-item">Web Development <span class="mq-dot"></span></div>
+    <div class="mq-item">Brand Identity <span class="mq-dot"></span></div>
+    <div class="mq-item">Content Creation <span class="mq-dot"></span></div>
+  </div>
+</section>

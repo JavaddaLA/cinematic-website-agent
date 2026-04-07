@@ -1,0 +1,33 @@
+<style>
+.cta-section { padding: 160px 48px; background: {{PRIMARY}}; position: relative; overflow: hidden; }
+.cta-bg-text {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-family: var(--font-heading); font-size: 28vw; font-weight: 900;
+  color: rgba(255,255,255,0.04); white-space: nowrap; pointer-events: none;
+  letter-spacing: -8px; line-height: 1;
+}
+.cta-inner { max-width: 900px; margin: 0 auto; text-align: center; position: relative; }
+.cta-label { font-size: 11px; letter-spacing: 6px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 32px; }
+.cta-title { font-family: var(--font-heading); font-size: clamp(40px, 6vw, 88px); font-weight: 700; color: #fff; letter-spacing: -3px; line-height: 1.0; margin-bottom: 32px; }
+.cta-sub { font-size: 18px; color: rgba(255,255,255,0.7); max-width: 560px; margin: 0 auto 56px; line-height: 1.7; }
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.cta-btn-primary { background: #fff; color: {{PRIMARY}}; border: none; padding: 20px 56px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; font-family: var(--font-body); font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; }
+.cta-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.2); }
+.cta-btn-secondary { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 20px 56px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; font-family: var(--font-body); transition: border-color 0.2s; }
+.cta-btn-secondary:hover { border-color: #fff; }
+.cta-note { margin-top: 32px; font-size: 13px; color: rgba(255,255,255,0.4); }
+</style>
+
+<section class="cta-section" id="contact">
+  <div class="cta-bg-text">START</div>
+  <div class="cta-inner">
+    <div class="cta-label">Ready When You Are</div>
+    <h2 class="cta-title">Let's Build Something Legendary</h2>
+    <p class="cta-sub">Your brand deserves more than average. Let's create something that stops people in their tracks and keeps them coming back.</p>
+    <div class="cta-buttons">
+      <button class="cta-btn-primary">Start Your Project</button>
+      <button class="cta-btn-secondary">Book a Call</button>
+    </div>
+    <p class="cta-note">No commitment required. 48-hour response guaranteed.</p>
+  </div>
+</section>

@@ -1,0 +1,189 @@
+<style>
+.svh-section {
+  position: relative;
+  height: 500vh;
+  background: #000;
+}
+.svh-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+.svh-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+.svh-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,0.2) 0%,
+    rgba(0,0,0,0.05) 40%,
+    rgba(0,0,0,0.6) 100%);
+}
+.svh-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+  color: #fff;
+}
+.svh-eyebrow {
+  font-size: 12px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: {{PRIMARY}};
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease 0.2s;
+}
+.svh-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 7vw, 96px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.9s ease 0.4s;
+}
+.svh-sub {
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  max-width: 600px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease 0.6s;
+}
+.svh-cta {
+  margin-top: 48px;
+  display: flex;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease 0.8s;
+}
+.svh-btn-primary {
+  background: {{PRIMARY}};
+  color: #fff;
+  border: none;
+  padding: 16px 40px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  font-family: var(--font-body);
+}
+.svh-btn-secondary {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 16px 40px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  font-family: var(--font-body);
+}
+.svh-scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.5;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.svh-scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, #fff, transparent);
+  animation: svh-line-pulse 2s ease-in-out infinite;
+}
+@keyframes svh-line-pulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.1); }
+}
+.svh-loaded .svh-eyebrow,
+.svh-loaded .svh-headline,
+.svh-loaded .svh-sub,
+.svh-loaded .svh-cta { opacity: 1; transform: translateY(0); }
+</style>
+
+<section class="svh-section" id="hero">
+  <div class="svh-sticky">
+    <video class="svh-video" id="svh-video" muted playsinline preload="auto">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+    <div class="svh-overlay"></div>
+    <div class="svh-content">
+      <div class="svh-eyebrow">{{COMPANY}}</div>
+      <h1 class="svh-headline">{{HEADLINE}}</h1>
+      <p class="svh-sub">{{SUBTEXT}}</p>
+      <div class="svh-cta">
+        <button class="svh-btn-primary">Get Started</button>
+        <button class="svh-btn-secondary">Learn More</button>
+      </div>
+    </div>
+    <div class="svh-scroll-hint">
+      <div class="svh-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const section = document.getElementById('hero');
+  const video = document.getElementById('svh-video');
+  const sticky = section.querySelector('.svh-sticky');
+
+  video.addEventListener('loadedmetadata', () => {
+    sticky.classList.add('svh-loaded');
+  });
+
+  // Map scroll position to video time
+  function onScroll() {
+    const rect = section.getBoundingClientRect();
+    const sectionH = section.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -rect.top);
+    const progress = Math.min(1, scrolled / sectionH);
+
+    if (video.duration) {
+      video.currentTime = progress * video.duration;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Fallback: play/pause on visibility
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+  }, { threshold: 0.1 });
+  observer.observe(section);
+})();
+</script>

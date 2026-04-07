@@ -1,0 +1,105 @@
+<style>
+.pg-section { padding: 120px 48px; background: #050505; }
+.pg-inner { max-width: 1200px; margin: 0 auto; }
+.pg-header { margin-bottom: 64px; }
+.pg-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: {{PRIMARY}}; margin-bottom: 16px; }
+.pg-title { font-family: var(--font-heading); font-size: clamp(32px, 4vw, 56px); font-weight: 700; color: #fff; letter-spacing: -2px; }
+.pg-filters { display: flex; gap: 8px; margin-top: 32px; flex-wrap: wrap; }
+.pg-filter { background: transparent; border: 1px solid #222; color: #555; padding: 8px 24px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.2s; font-family: var(--font-body); }
+.pg-filter.active, .pg-filter:hover { border-color: {{PRIMARY}}; color: {{PRIMARY}}; }
+.pg-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 240px; gap: 12px; margin-top: 48px; }
+.pg-item { position: relative; overflow: hidden; cursor: pointer; background: #111; }
+.pg-item:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+.pg-item:nth-child(2) { grid-column: span 5; }
+.pg-item:nth-child(3) { grid-column: span 5; }
+.pg-item:nth-child(4) { grid-column: span 4; }
+.pg-item:nth-child(5) { grid-column: span 4; }
+.pg-item:nth-child(6) { grid-column: span 4; }
+.pg-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.4,0,0.2,1); background: linear-gradient(135deg, #1a1a1a, #0a0a0a); display: flex; align-items: center; justify-content: center; font-size: 48px; color: #222; }
+.pg-item:hover .pg-img { transform: scale(1.06); }
+.pg-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%); opacity: 0; transition: opacity 0.4s; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; }
+.pg-item:hover .pg-overlay { opacity: 1; }
+.pg-item-cat { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: {{PRIMARY}}; margin-bottom: 8px; }
+.pg-item-title { font-family: var(--font-heading); font-size: 22px; font-weight: 700; color: #fff; }
+.pg-item-link { margin-top: 16px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); display: flex; align-items: center; gap: 8px; }
+@media (max-width: 768px) {
+  .pg-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; }
+  .pg-item { grid-column: span 1 !important; grid-row: span 1 !important; }
+}
+</style>
+
+<section class="pg-section" id="work">
+  <div class="pg-inner">
+    <div class="pg-header">
+      <div class="pg-label">Selected Work</div>
+      <h2 class="pg-title">Projects That<br>Define Brands</h2>
+      <div class="pg-filters">
+        <button class="pg-filter active">All</button>
+        <button class="pg-filter">Branding</button>
+        <button class="pg-filter">Web</button>
+        <button class="pg-filter">Film</button>
+        <button class="pg-filter">Strategy</button>
+      </div>
+    </div>
+    <div class="pg-grid">
+      <div class="pg-item">
+        <div class="pg-img">◈</div>
+        <div class="pg-overlay">
+          <div class="pg-item-cat">Branding & Web</div>
+          <div class="pg-item-title">Luminary Fashion House</div>
+          <div class="pg-item-link">View Case Study →</div>
+        </div>
+      </div>
+      <div class="pg-item">
+        <div class="pg-img">◉</div>
+        <div class="pg-overlay">
+          <div class="pg-item-cat">Web Design</div>
+          <div class="pg-item-title">Atlas Architecture</div>
+          <div class="pg-item-link">View Case Study →</div>
+        </div>
+      </div>
+      <div class="pg-item">
+        <div class="pg-img">◇</div>
+        <div class="pg-overlay">
+          <div class="pg-item-cat">Film & Strategy</div>
+          <div class="pg-item-title">Nexus Capital Launch</div>
+          <div class="pg-item-link">View Case Study →</div>
+        </div>
+      </div>
+      <div class="pg-item">
+        <div class="pg-img">△</div>
+        <div class="pg-overlay">
+          <div class="pg-item-cat">Branding</div>
+          <div class="pg-item-title">Orion Health</div>
+          <div class="pg-item-link">View →</div>
+        </div>
+      </div>
+      <div class="pg-item">
+        <div class="pg-img">○</div>
+        <div class="pg-overlay">
+          <div class="pg-item-cat">Web</div>
+          <div class="pg-item-title">Vega Hospitality</div>
+          <div class="pg-item-link">View →</div>
+        </div>
+      </div>
+      <div class="pg-item">
+        <div class="pg-img">□</div>
+        <div class="pg-overlay">
+          <div class="pg-item-cat">Strategy</div>
+          <div class="pg-item-title">Meridian Tech</div>
+          <div class="pg-item-link">View →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const filters = document.querySelectorAll('.pg-filter');
+  filters.forEach(f => f.addEventListener('click', () => {
+    filters.forEach(b => b.classList.remove('active'));
+    f.classList.add('active');
+  }));
+})();
+</script>

@@ -1,0 +1,72 @@
+<style>
+.glitch-section {
+  padding: 120px 48px;
+  background: #000;
+  text-align: center;
+  overflow: hidden;
+}
+.glitch-wrap {
+  position: relative;
+  display: inline-block;
+}
+.glitch-text {
+  font-family: var(--font-heading);
+  font-size: clamp(56px, 10vw, 140px);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -3px;
+  position: relative;
+  display: inline-block;
+}
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+.glitch-text::before {
+  color: {{PRIMARY}};
+  animation: glitch-before 3s infinite;
+  clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+}
+.glitch-text::after {
+  color: {{ACCENT}};
+  animation: glitch-after 3s infinite;
+  clip-path: polygon(0 65%, 100% 65%, 100% 80%, 0 80%);
+}
+@keyframes glitch-before {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-4px, 2px); }
+  94% { transform: translate(4px, -2px); }
+  96% { transform: translate(-2px, 0); }
+}
+@keyframes glitch-after {
+  0%, 88%, 100% { transform: translate(0); }
+  90% { transform: translate(4px, 3px); }
+  93% { transform: translate(-4px, -1px); }
+  96% { transform: translate(2px, 1px); }
+}
+.glitch-sub {
+  margin-top: 32px;
+  font-size: 16px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+.glitch-line {
+  width: 1px;
+  height: 60px;
+  background: {{PRIMARY}};
+  margin: 40px auto 0;
+  opacity: 0.5;
+}
+</style>
+
+<section class="glitch-section">
+  <div class="glitch-wrap">
+    <div class="glitch-text" data-text="{{COMPANY}}">{{COMPANY}}</div>
+  </div>
+  <p class="glitch-sub">{{TAGLINE}}</p>
+  <div class="glitch-line"></div>
+</section>

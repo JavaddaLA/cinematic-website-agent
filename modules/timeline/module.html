@@ -1,0 +1,41 @@
+<style>
+.tl-section { padding: 120px 48px; background: #060606; }
+.tl-inner { max-width: 900px; margin: 0 auto; }
+.tl-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: {{PRIMARY}}; margin-bottom: 16px; }
+.tl-title { font-family: var(--font-heading); font-size: clamp(32px, 4vw, 56px); font-weight: 700; color: #fff; letter-spacing: -2px; margin-bottom: 80px; }
+.tl-list { position: relative; padding-left: 40px; }
+.tl-list::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(to bottom, {{PRIMARY}}, transparent); }
+.tl-item { position: relative; margin-bottom: 64px; opacity: 0; transform: translateX(20px); transition: all 0.7s cubic-bezier(0.16,1,0.3,1); }
+.tl-item.visible { opacity: 1; transform: translateX(0); }
+.tl-item:nth-child(2) { transition-delay: 0.1s; }
+.tl-item:nth-child(3) { transition-delay: 0.2s; }
+.tl-item:nth-child(4) { transition-delay: 0.3s; }
+.tl-item:nth-child(5) { transition-delay: 0.4s; }
+.tl-dot { position: absolute; left: -44px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: {{PRIMARY}}; box-shadow: 0 0 0 4px #060606, 0 0 0 5px {{PRIMARY}}44; }
+.tl-year { font-size: 12px; letter-spacing: 3px; color: {{PRIMARY}}; margin-bottom: 10px; text-transform: uppercase; }
+.tl-name { font-family: var(--font-heading); font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+.tl-desc { font-size: 15px; color: #555; line-height: 1.7; max-width: 560px; }
+</style>
+
+<section class="tl-section" id="story">
+  <div class="tl-inner">
+    <div class="tl-label">Our Journey</div>
+    <h2 class="tl-title">Built Over Time,<br>Proven by Results</h2>
+    <div class="tl-list" id="tl-list">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2017</div><div class="tl-name">The Beginning</div><p class="tl-desc">Founded with a single belief: that great design can transform any business. Started with three clients and a vision that refused to stay small.</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2019</div><div class="tl-name">First Major Milestone</div><p class="tl-desc">Crossed 50 projects and expanded into video production. Named one of the top creative agencies in the region by Industry Insider.</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2021</div><div class="tl-name">Going Global</div><p class="tl-desc">Opened international partnerships and brought on clients across 4 continents. Revenue tripled in 18 months.</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2023</div><div class="tl-name">Cinematic Era Begins</div><p class="tl-desc">Launched our cinematic web methodology, combining AI-generated visuals with bespoke design systems. Changed the industry standard.</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Today</div><div class="tl-name">Still Growing</div><p class="tl-desc">250+ projects delivered, 98% client satisfaction, and a team obsessed with making every brand unforgettable.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.tl-item').forEach(i => i.classList.add('visible')); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('#tl-list').forEach(l => io.observe(l));
+})();
+</script>

@@ -1,0 +1,54 @@
+<style>
+.tw-section { padding: 160px 48px; background: #000; text-align: center; }
+.tw-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: #444; margin-bottom: 32px; }
+.tw-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 6vw, 88px);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -2px;
+  line-height: 1.1;
+}
+.tw-static { color: rgba(255,255,255,0.35); display: block; margin-bottom: 8px; }
+.tw-dynamic { color: {{PRIMARY}}; }
+.tw-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: {{PRIMARY}};
+  vertical-align: middle;
+  margin-left: 4px;
+  animation: tw-blink 0.8s step-end infinite;
+}
+@keyframes tw-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.tw-sub { margin-top: 40px; font-size: 18px; color: #555; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+</style>
+
+<section class="tw-section">
+  <div class="tw-label">We specialize in</div>
+  <h2 class="tw-headline">
+    <span class="tw-static">Brands that are</span>
+    <span class="tw-dynamic" id="tw-target"></span><span class="tw-cursor"></span>
+  </h2>
+  <p class="tw-sub">Every project starts with a bold idea and ends with results that exceed expectations.</p>
+</section>
+
+<script>
+(function() {
+  const words = ['Unforgettable.', 'Cinematic.', 'Iconic.', 'Magnetic.', 'Unstoppable.'];
+  const el = document.getElementById('tw-target');
+  let wi = 0, ci = 0, deleting = false;
+  function type() {
+    const word = words[wi];
+    if (!deleting) {
+      el.textContent = word.slice(0, ++ci);
+      if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      el.textContent = word.slice(0, --ci);
+      if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
+    }
+    setTimeout(type, deleting ? 60 : 100);
+  }
+  type();
+})();
+</script>

@@ -1,0 +1,34 @@
+<style>
+.go-canvas {
+  position: fixed; inset: 0; z-index: 9997;
+  pointer-events: none; opacity: 0.035; mix-blend-mode: overlay;
+}
+</style>
+
+<canvas class="go-canvas" id="go-canvas"></canvas>
+
+<script>
+(function() {
+  const canvas = document.getElementById('go-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, imageData;
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    imageData = ctx.createImageData(W, H);
+  }
+  function grain() {
+    const data = imageData.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const v = Math.random() * 255 | 0;
+      data[i] = data[i+1] = data[i+2] = v;
+      data[i+3] = 255;
+    }
+    ctx.putImageData(imageData, 0, 0);
+    requestAnimationFrame(grain);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  grain();
+})();
+</script>

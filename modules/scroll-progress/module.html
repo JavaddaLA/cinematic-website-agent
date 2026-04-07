@@ -1,0 +1,26 @@
+<style>
+.sp-bar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 2px; z-index: 9996; pointer-events: none;
+  background: transparent;
+}
+.sp-fill {
+  height: 100%;
+  background: linear-gradient(to right, {{PRIMARY}}, {{ACCENT}});
+  width: 0%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px {{PRIMARY}}88;
+}
+</style>
+
+<div class="sp-bar"><div class="sp-fill" id="sp-fill"></div></div>
+
+<script>
+(function() {
+  const fill = document.getElementById('sp-fill');
+  window.addEventListener('scroll', () => {
+    const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+    fill.style.width = (p * 100) + '%';
+  }, { passive: true });
+})();
+</script>

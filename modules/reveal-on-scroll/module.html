@@ -1,0 +1,66 @@
+<style>
+.ros-section { padding: 120px 48px; background: var(--bg); }
+.ros-inner { max-width: 1200px; margin: 0 auto; }
+.ros-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.ros-grid.reverse { direction: rtl; }
+.ros-grid.reverse > * { direction: ltr; }
+.ros-visual {
+  aspect-ratio: 4/3;
+  background: #0d0d0d;
+  border: 1px solid #1a1a1a;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 80px; color: #1a1a1a;
+  overflow: hidden; position: relative;
+  opacity: 0; transform: translateX(-40px);
+  transition: all 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.ros-grid.reverse .ros-visual { transform: translateX(40px); }
+.ros-text { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16,1,0.3,1) 0.15s; }
+.ros-visible .ros-visual, .ros-visible .ros-text { opacity: 1; transform: translate(0); }
+.ros-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: {{PRIMARY}}; margin-bottom: 20px; }
+.ros-title { font-family: var(--font-heading); font-size: clamp(28px, 3.5vw, 48px); font-weight: 700; color: var(--text); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 20px; }
+.ros-body { font-size: 16px; color: #666; line-height: 1.8; margin-bottom: 32px; }
+.ros-link { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: {{PRIMARY}}; text-decoration: none; border-bottom: 1px solid {{PRIMARY}}44; padding-bottom: 4px; }
+.ros-accent-bar { width: 40px; height: 2px; background: {{PRIMARY}}; margin-bottom: 24px; }
+.ros-spacer { padding: 40px 0; }
+@media (max-width: 768px) { .ros-grid { grid-template-columns: 1fr; gap: 40px; } .ros-grid.reverse { direction: ltr; } }
+</style>
+
+<section class="ros-section">
+  <div class="ros-inner">
+
+    <div class="ros-grid ros-block">
+      <div class="ros-visual">◈</div>
+      <div class="ros-text">
+        <div class="ros-accent-bar"></div>
+        <div class="ros-label">Our Process</div>
+        <h3 class="ros-title">Strategy Before Everything</h3>
+        <p class="ros-body">We begin every project with a deep-dive into your market, your audience, and your competitors. Strategy isn't a step — it's the foundation every decision is built on.</p>
+        <a class="ros-link" href="#">Learn our process →</a>
+      </div>
+    </div>
+
+    <div class="ros-spacer"></div>
+
+    <div class="ros-grid reverse ros-block">
+      <div class="ros-visual">◉</div>
+      <div class="ros-text">
+        <div class="ros-accent-bar"></div>
+        <div class="ros-label">Our Craft</div>
+        <h3 class="ros-title">Design That Commands Attention</h3>
+        <p class="ros-body">Every visual decision — color, type, motion, space — is made with intention. We don't follow trends; we set the standard for what great looks like in your industry.</p>
+        <a class="ros-link" href="#">See our work →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ros-visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.ros-block').forEach(b => io.observe(b));
+})();
+</script>

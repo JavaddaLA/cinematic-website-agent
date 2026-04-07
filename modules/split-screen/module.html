@@ -1,0 +1,51 @@
+<style>
+.ss-section { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.ss-panel { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 80px 64px; cursor: pointer; }
+.ss-panel-left { background: #000; }
+.ss-panel-right { background: {{PRIMARY}}; }
+.ss-panel::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(0,0,0,0);
+  transition: background 0.4s;
+}
+.ss-panel:hover::after { background: rgba(0,0,0,0.15); }
+.ss-bg-text {
+  position: absolute; font-family: var(--font-heading); font-weight: 900;
+  font-size: 28vw; color: rgba(255,255,255,0.03); pointer-events: none;
+  letter-spacing: -8px; line-height: 1; white-space: nowrap;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.ss-panel:hover .ss-bg-text { transform: scale(1.05); }
+.ss-content { position: relative; z-index: 1; text-align: center; }
+.ss-icon { font-size: 48px; margin-bottom: 32px; color: rgba(255,255,255,0.3); }
+.ss-title { font-family: var(--font-heading); font-size: clamp(28px, 3.5vw, 48px); font-weight: 700; color: #fff; letter-spacing: -1.5px; margin-bottom: 16px; }
+.ss-sub { font-size: 15px; line-height: 1.7; max-width: 320px; }
+.ss-panel-left .ss-sub { color: #555; }
+.ss-panel-right .ss-sub { color: rgba(255,255,255,0.7); }
+.ss-link { display: inline-block; margin-top: 32px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 4px; text-decoration: none; transition: border-color 0.2s; }
+.ss-link:hover { border-color: #fff; }
+.ss-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(255,255,255,0.08); z-index: 10; pointer-events: none; }
+@media (max-width: 768px) { .ss-section { grid-template-columns: 1fr; min-height: auto; } .ss-panel { padding: 80px 40px; min-height: 60vh; } }
+</style>
+
+<section class="ss-section" id="approach">
+  <div class="ss-panel ss-panel-left">
+    <div class="ss-bg-text">NEW</div>
+    <div class="ss-content">
+      <div class="ss-icon">◈</div>
+      <h3 class="ss-title">New Brands</h3>
+      <p class="ss-sub">Building from zero is an opportunity most agencies waste. We treat it as a chance to get everything exactly right from the very start.</p>
+      <a class="ss-link" href="#">Start Fresh →</a>
+    </div>
+  </div>
+  <div class="ss-divider"></div>
+  <div class="ss-panel ss-panel-right">
+    <div class="ss-bg-text">OLD</div>
+    <div class="ss-content">
+      <div class="ss-icon">◉</div>
+      <h3 class="ss-title">Existing Brands</h3>
+      <p class="ss-sub">Sometimes the bones are great — they just need the right vision to unlock what was always there. We're very good at seeing that potential.</p>
+      <a class="ss-link" href="#">Reinvent →</a>
+    </div>
+  </div>
+</section>

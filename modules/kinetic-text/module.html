@@ -1,0 +1,73 @@
+<style>
+.kt-section {
+  padding: 160px 48px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.kt-inner { max-width: 1200px; margin: 0 auto; }
+.kt-label {
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: {{PRIMARY}};
+  margin-bottom: 48px;
+}
+.kt-line {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 8vw, 120px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -3px;
+  overflow: hidden;
+  color: var(--text);
+}
+.kt-line-inner {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.kt-line.outlined .kt-line-inner {
+  -webkit-text-stroke: 1px var(--text);
+  color: transparent;
+}
+.kt-line.accent .kt-line-inner { color: {{PRIMARY}}; }
+.kt-visible .kt-line-inner { transform: translateY(0); }
+.kt-line:nth-child(2) .kt-line-inner { transition-delay: 0.1s; }
+.kt-line:nth-child(3) .kt-line-inner { transition-delay: 0.2s; }
+.kt-sub {
+  margin-top: 64px;
+  font-size: 18px;
+  color: rgba(128,128,128,0.8);
+  max-width: 500px;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease 0.5s;
+}
+.kt-visible .kt-sub { opacity: 1; transform: translateY(0); }
+</style>
+
+<section class="kt-section" id="about">
+  <div class="kt-inner kt-block">
+    <div class="kt-label">Our Philosophy</div>
+    <div class="kt-lines">
+      <span class="kt-line"><span class="kt-line-inner">We don't just</span></span>
+      <span class="kt-line outlined"><span class="kt-line-inner">build brands.</span></span>
+      <span class="kt-line accent"><span class="kt-line-inner">We build legends.</span></span>
+    </div>
+    <p class="kt-sub">Every pixel, every word, every interaction is designed with intention. This is what separates the memorable from the forgettable.</p>
+  </div>
+</section>
+
+<script>
+(function() {
+  const blocks = document.querySelectorAll('.kt-block');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('kt-visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.2 });
+  blocks.forEach(b => io.observe(b));
+})();
+</script>

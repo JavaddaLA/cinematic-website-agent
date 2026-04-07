@@ -1,0 +1,54 @@
+<style>
+.cf-cursor {
+  position: fixed; top: 0; left: 0; z-index: 9998; pointer-events: none;
+}
+.cf-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: {{PRIMARY}}; position: absolute;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+}
+.cf-ring {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid {{PRIMARY}}88; position: absolute;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+.cf-cursor.cf-hover .cf-ring {
+  width: 56px; height: 56px;
+  border-color: {{PRIMARY}};
+  background: {{PRIMARY}}11;
+}
+.cf-cursor.cf-click .cf-dot { transform: translate(-50%,-50%) scale(2); }
+</style>
+
+<div class="cf-cursor" id="cf-cursor">
+  <div class="cf-ring" id="cf-ring"></div>
+  <div class="cf-dot" id="cf-dot"></div>
+</div>
+
+<script>
+(function() {
+  const cursor = document.getElementById('cf-cursor');
+  const dot = document.getElementById('cf-dot');
+  const ring = document.getElementById('cf-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
+  document.addEventListener('mousedown', () => cursor.classList.add('cf-click'));
+  document.addEventListener('mouseup', () => cursor.classList.remove('cf-click'));
+  document.querySelectorAll('a,button,[data-tilt]').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('cf-hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('cf-hover'));
+  });
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function animate() {
+    rx = lerp(rx, mx, 0.12); ry = lerp(ry, my, 0.12);
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animate);
+  }
+  animate();
+  // Hide default cursor on desktop
+  document.body.style.cursor = 'none';
+  document.querySelectorAll('a,button').forEach(el => el.style.cursor = 'none');
+})();
+</script>
